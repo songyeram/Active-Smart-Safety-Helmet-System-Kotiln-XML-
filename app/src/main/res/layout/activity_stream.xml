@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/stream_root"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FFFFFF">
+
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbar"
+        style="@style/Widget.Material3.Toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        android:background="#FFFFFF"
+        android:theme="@style/ThemeOverlay.MaterialComponents.ActionBar"
+        android:titleTextColor="#5D5D5D"
+        android:subtitleTextColor="#5D5D5D"
+        app:titleTextColor="#5D5D5D"
+        app:navigationIcon="@drawable/ic_home_24"
+        app:title="스트리밍"
+        app:menu="@menu/menu_stream" />
+
+    <!-- 영상 / 오버레이 영역 -->
+    <FrameLayout
+        android:id="@+id/stream_container"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <ImageView
+            android:id="@+id/ivStream"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:adjustViewBounds="true"
+            android:background="#FFFFFF"
+            android:contentDescription="@string/app_name"
+            android:scaleType="fitCenter" />
+
+        <com.example.myapplication.smarthelmet.ui.OverlayView
+            android:id="@+id/overlay"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+        <com.example.myapplication.smarthelmet.ui.RearDetectionOverlayView
+            android:id="@+id/rearDetectionOverlay"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="gone" />
+
+        <!-- 상단 안내 텍스트 (필요시 사용) -->
+        <TextView
+            android:id="@+id/textNotice"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:layout_marginTop="12dp"
+            android:padding="6dp"
+            android:background="#FFFFFF"
+            android:text="사람이 있습니다."
+            android:textColor="#5D5D5D"
+            android:textSize="32sp"
+            android:visibility="gone" />
+
+        <!-- 대여/반납/경고 문구 공용 표시 -->
+        <TextView
+            android:id="@+id/tvStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+
+            android:layout_gravity="top|center_horizontal"
+            android:layout_marginStart="24dp"
+            android:layout_marginTop="16dp"
+            android:layout_marginEnd="24dp"
+
+            android:background="#80FFFFFF"
+            android:gravity="center"
+            android:padding="12dp"
+            android:text=""
+            android:textColor="#5D5D5D"
+            android:textSize="32sp" />
+
+    </FrameLayout>
+
+    <!-- ON / OFF 버튼 영역 -->
+    <LinearLayout
+        android:id="@+id/layoutDetectButtons"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center"
+        android:paddingTop="4dp"
+        android:paddingBottom="8dp"
+        android:background="#FFFFFF">
+
+        <Button
+            android:id="@+id/btnDetectOn"
+            android:layout_width="138dp"
+            android:layout_height="78dp"
+            android:layout_marginEnd="24dp"
+            android:text="ON"
+            android:textColor="#5D5D5D"
+            android:textSize="24sp" />
+
+        <Button
+            android:id="@+id/btnDetectOff"
+            android:layout_width="138dp"
+            android:layout_height="78dp"
+            android:text="OFF"
+            android:textColor="#5D5D5D"
+            android:textSize="24sp" />
+    </LinearLayout>
+
+</LinearLayout>

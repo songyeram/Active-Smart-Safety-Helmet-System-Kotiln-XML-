@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <item
+        android:id="@+id/action_options"
+        android:title="스트리밍 테스트(DEV)"
+        android:icon="@drawable/main"
+        android:iconTint="@null"
+        app:showAsAction="always" />
+</menu>
+
